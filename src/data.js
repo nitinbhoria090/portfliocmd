@@ -42,19 +42,34 @@ export const internships = [
 
 export const projects = [
   {
-    name: "MERN Food Delivery Application",
+    name: " AI integrated MERN Food Delivery Application",
     type: "Full-stack application",
     description: "A food delivery project built with the MERN stack.",
     githubLink: "https://github.com/nitinbhoria090/foody-fullstack",
     deployedLink: "https://foody-fullstack-coral.vercel.app/"
   },
   {
-    name: "MERN Blog Application ",
-    type: "Full-stack application",
+    name: "AI integrated MERN Blog Application ",
+    type: "  Full-stack application",
     description: "A blog project with an AI-assisted content moderation workflow.",
     githubLink: "https://github.com/nitinbhoria090/food-delivery", 
     deployedLink: "https://blog-2-zfmp.onrender.com/"
-  }
+  },
+  {
+    name: "Jewellery E-Commerce Website",
+    type: " AI integrated Full-stack application",
+    description: "A full-stack jewellery e-commerce application where users can explore jewellery collections, view product details, and shop online with a seamless shopping experience.",
+    githubLink: "https://github.com/nitinbhoria090/jewellary/tree/main/",
+    deployedLink: "https://frontend-omega-self-65.vercel.app/"
+},
+{
+    name: "Food Delivery UI",
+    type: "Frontend application",
+    description: "A responsive food delivery user interface built with React, featuring an attractive design, food categories, product listings, and an intuitive user experience.",
+    githubLink: "https://github.com/nitinbhoria090/food-delivery",
+    deployedLink: "https://nitinfoodydelivery.netlify.app/"
+    
+}
 ];
 
 // Add another project only after its name and details have been verified.
