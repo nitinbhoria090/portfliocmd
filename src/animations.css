@@ -1,0 +1,89 @@
+/* ===== Animation layer: load this AFTER your main CSS ===== */
+
+/* Needed so scroll animations work and the header can stick */
+.app-shell{overflow:clip}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(8,11,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* Nav underline */
+.nav-links>a:not(.nav-cta){position:relative;transition:color .2s}
+.nav-links>a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--purple));transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.nav-links>a:hover::after,.nav-links>a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+
+/* Button shine */
+.button{position:relative;overflow:hidden}
+.button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);transition:left .55s}
+.button:hover::after{left:130%}
+
+/* Hover depth */
+.icon-link,.contact-links a,.nav-cta{transition:transform .2s,border-color .2s,color .2s}
+.icon-link:hover{transform:translateY(-3px)}
+.contact-links a:hover{transform:translateX(6px)}
+.project-card:hover{box-shadow:0 24px 60px #0007,0 0 40px #65e5ee14}
+.project-art-icon{transition:transform .45s cubic-bezier(.2,.8,.2,1.4)}
+.project-card:hover .project-art-icon{transform:scale(1.12) rotate(-8deg)}
+.detail-row>svg,.skill-card svg{transition:transform .25s,color .25s}
+.detail-row:hover>svg,.skill-card:hover svg{transform:translate(3px,-3px);color:var(--cyan)}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Hero entrance: one by one */
+  .hero .availability,.hero .hero-kicker,.hero h1,.hero .hero-role,.hero .hero-intro,.hero .hero-actions,.hero>div>.hero-socials{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+  .hero .hero-kicker{animation-delay:.1s}
+  .hero h1{animation-delay:.2s}
+  .hero .hero-role{animation-delay:.35s}
+  .hero .hero-intro{animation-delay:.45s}
+  .hero .hero-actions{animation-delay:.55s}
+  .hero>div>.hero-socials{animation-delay:.65s}
+  .hero-visual{animation:appear 1s .3s backwards}
+
+  /* Flowing gradient text */
+  .hero h1 span,.section-heading h2 span,.command-intro h2 span{background-image:linear-gradient(100deg,#6be5eb,#a78bfa,#6be5eb);background-size:200% auto;animation:flow 6s linear infinite}
+  .hero h1 .hero-period{-webkit-text-fill-color:var(--cyan)}
+
+  /* Code card: floats, and its lines appear like typing */
+  .code-card{animation:float 7s ease-in-out infinite}
+  .code-content p{animation:type .6s steps(24,end) backwards}
+  .code-content p:nth-child(1){animation-delay:.7s}
+  .code-content p:nth-child(2){animation-delay:.95s}
+  .code-content p:nth-child(3){animation-delay:1.2s}
+  .code-content p:nth-child(4){animation-delay:1.45s}
+  .code-content p:nth-child(5){animation-delay:1.7s}
+  .code-content p:nth-child(6){animation-delay:1.95s}
+  .code-content p:nth-child(7){animation-delay:2.2s}
+  .code-content p:nth-child(n+8){animation-delay:2.45s}
+  .chip-react{animation:float 5s ease-in-out infinite}
+  .chip-node{animation:float 6s -2s ease-in-out infinite}
+  .orbit{border-style:dashed}
+  .orbit-a{animation:spin 40s linear infinite}
+  .orbit-b{animation:spin 55s linear infinite reverse}
+
+  /* Background glow and small details */
+  .ambient-one{animation:drift 16s ease-in-out infinite alternate}
+  .ambient-two{animation:drift 20s ease-in-out infinite alternate-reverse}
+  .availability-dot,.mini-dot{animation:ping 2s infinite}
+  .scroll-cue span{animation:cue 1.8s ease-in-out infinite;transform-origin:left}
+  .nav-open{animation:rise .3s ease}
+}
+
+/* Scroll effects (modern browsers; others simply show content) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    body::before{content:"";position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple));transform-origin:left;z-index:50;animation:progress linear both;animation-timeline:scroll(root)}
+    .section-heading,.about-lead,.detail-row,.skill-card,.project-card,.timeline-card,.command-intro,.terminal-shell,.contact-panel{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    .detail-row,.timeline-card{animation-name:slide}
+    .timeline::before{transform-origin:top;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 60%}
+  }
+}
+
+@keyframes rise{from{opacity:0;translate:0 28px}}
+@keyframes appear{from{opacity:0;scale:.9}}
+@keyframes flow{to{background-position:200% center}}
+@keyframes float{50%{translate:0 -12px}}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes drift{to{translate:120px 90px;scale:1.25}}
+@keyframes ping{50%{box-shadow:0 0 0 6px #64e0bd00,0 0 16px #64e0bd}}
+@keyframes cue{50%{transform:scaleX(.35)}}
+@keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes reveal{from{opacity:0;translate:0 50px;scale:.96}to{opacity:1;translate:0;scale:1}}
+@keyframes slide{from{opacity:0;translate:45px 0}to{opacity:1;translate:0}}
+@keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}

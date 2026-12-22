@@ -1,0 +1,83 @@
+/* ===== 3D layer ===== */
+.projects-grid,.skills-grid,.timeline,.about-grid,.hero-visual,.command-section{perspective:1000px}
+.skill-card,.project-card,.about-lead,.timeline-card,.contact-panel,.code-card,.terminal-shell{transition:transform .15s ease-out,border-color .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.project-card:hover,.timeline-card:hover,.skill-card:hover{box-shadow:0 30px 60px #000a,0 0 40px #65e5ee33;border-color:var(--cyan)}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Moving 3D floor behind hero */
+  .hero{isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;left:-50%;right:-50%;bottom:0;height:320px;pointer-events:none;
+    background-image:linear-gradient(#65e5ee55 1px,transparent 1px),linear-gradient(90deg,#a78bfa55 1px,transparent 1px);
+    background-size:50px 50px;transform:perspective(320px) rotateX(62deg);transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);
+    animation:floor 1.6s linear infinite}
+
+  /* 3D orbit rings */
+  .orbit{border-color:#65e5ee55}
+  .orbit-a{animation:orbit3d 9s linear infinite}
+  .orbit-b{animation:orbit3d 13s linear infinite reverse}
+
+  /* Name and code card flip in */
+  .hero h1{animation:flipName 1.3s .2s cubic-bezier(.2,.8,.2,1.2) backwards}
+  .hero-visual{animation:flipCard 1.5s .3s cubic-bezier(.2,.8,.2,1) backwards}
+  .chip-react{animation:float 3s ease-in-out infinite}
+  .chip-node{animation:float 4s -2s ease-in-out infinite}
+}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .project-card,.skill-card,.about-lead,.contact-panel,.terminal-shell{animation:flipUp linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    .timeline-card,.detail-row{animation:swing linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  }
+}
+
+@keyframes floor{to{background-position:0 50px}}
+@keyframes orbit3d{from{rotate:1 1 0 0deg}to{rotate:1 1 0 360deg}}
+@keyframes flipName{from{opacity:0;transform:perspective(600px) rotateX(-90deg)}}
+@keyframes flipCard{from{opacity:0;transform:perspective(900px) rotateY(100deg) scale(.6)}}
+@keyframes flipUp{from{opacity:0;rotate:1 0 0 -55deg;translate:0 80px}}
+@keyframes swing{from{opacity:0;rotate:0 1 0 45deg;translate:80px 0}}
+
+
+/* ===== Photo from back + projects left/right ===== */
+@media (prefers-reduced-motion:no-preference){
+  .hero .hero-name .hero-background-image{animation:fromBack 2.2s .4s cubic-bezier(.2,.8,.2,1) backwards}
+}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .projects-grid .project-card:nth-child(odd){animation:fromLeft linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .projects-grid .project-card:nth-child(even){animation:fromRight linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  }
+}
+
+@keyframes fromBack{from{opacity:0;scale:.05;filter:blur(20px)}}
+@keyframes fromLeft{from{opacity:0;translate:-100% 0;rotate:0 1 0 60deg}}
+@keyframes fromRight{from{opacity:0;translate:100% 0;rotate:0 1 0 -60deg}}
+
+
+/* ===== Aesthetic theme ===== */
+:root[data-theme="aesthetic"]{color:#33264d;--bg:#f6efff;--cyan:#b0387f;--purple:#7357d9;--line:rgba(91,62,145,.18)}
+[data-theme="aesthetic"] body{background:linear-gradient(160deg,#ffe8f3,#eee7ff 45%,#e3f4ff) fixed}
+[data-theme="aesthetic"] .site-header{background:rgba(255,246,252,.8)}
+[data-theme="aesthetic"] :is(.skill-card,.project-card,.about-lead,.timeline-card,.contact-panel,.timeline-icon){background:rgba(255,255,255,.65)}
+[data-theme="aesthetic"] :is(.nav-links,.nav-cta,.mobile-menu,.hero-kicker,.hero-role,.hero-role span,.hero-intro,.availability,.button-quiet,.icon-link,.social-caption,.section-heading p,.command-intro>p,.about-lead p,.detail-row p,.project-info>p,.project-meta,.project-number,.timeline-company,.timeline-points,.stack-note,.terminal-hint,.contact-links a,.site-footer,.site-footer .brand,.back-top,.brand-muted){color:#5d4b7c}
+[data-theme="aesthetic"] .nav-links{--nav:#fbf1fb}
+@media(max-width:620px){[data-theme="aesthetic"] .nav-links{background:var(--nav)}}
+[data-theme="aesthetic"] :is(.hero h1 span:not(.hero-period),.section-heading h2 span,.command-intro h2 span){background-image:linear-gradient(100deg,#d6468f,#7357d9,#d6468f)}
+[data-theme="aesthetic"] .button-primary{background-image:linear-gradient(110deg,#ffa6cf,#bba6ff,#ffa6cf)}
+[data-theme="aesthetic"] :is(.code-card,.terminal-shell,.float-chip){color:#e8e2f5;--cyan:#65e5ee}
+[data-theme="aesthetic"] body>canvas{mix-blend-mode:multiply!important}
+
+.theme-btn{position:fixed;right:18px;bottom:18px;z-index:60;padding:11px 16px;border-radius:50px;border:1px solid var(--cyan);background:var(--bg);color:var(--cyan);font-weight:700;cursor:pointer}
+
+/* ===== Experience: upar se aaye ===== */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .timeline .timeline-card{animation:fromTop linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  }
+}
+
+@keyframes fromTop{from{opacity:0;translate:0 -180px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+
+
