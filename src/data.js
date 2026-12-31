@@ -6,7 +6,7 @@ export const profile = {
   github: "https://github.com/nitinbhoria090",
   linkedin: "https://www.linkedin.com/in/nitin-bhoria-8b537625a/",
   email: "nitinbhoria090@gmail.com",
-  resume: "https://drive.google.com/file/d/1m2ftBrTeK71ccWC1x1DllnT7Vhw4mXfC/view?usp=sharing"
+  resume: "https://drive.google.com/file/d/1C0YRmnyfT5o1ewIyfGzXv5egHQqNEfqJ/view?usp=sharing"
 };
 
 export const skills = [
