@@ -69,6 +69,14 @@ export const projects = [
     githubLink: "https://github.com/nitinbhoria090/food-delivery",
     deployedLink: "https://nitinfoodydelivery.netlify.app/"
     
+},
+{
+    name: "Recall",
+    type: "RAG  application",
+    description: "A document Q&A app that uses RAG to help people find answers in their own PDFs. Upload a PDF, ask a question, and Recall retrieves relevant passages before generating an answer grounded in the document, with source references.",
+    githubLink: "https://github.com/nitinbhoria090/Rag-personalinforamtion",
+    deployedLink: "https://rag-personalinforamtion.vercel.app/"
+    
 }
 ];
 
